@@ -1,0 +1,14 @@
+# Application namespace for the Kubernetes Mastery project.
+#
+# This namespace already exists from Phase 1.
+# The manifest establishes declarative management of the
+# existing namespace without creating a duplicate resource.
+# Namespace belongs to the Kubernetes core API group.
+apiVersion: v1
+# Defines a Kubernetes Namespace resource.
+kind: Namespace
+
+metadata:
+
+  # Unique namespace name within the Kubernetes cluster.
+  name: kubernetes-mastery
