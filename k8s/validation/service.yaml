@@ -4,26 +4,29 @@
 # identifies backend Pods using label selectors.
 apiVersion: v1
 kind: Service
+
 metadata:
   name: workspace-validation
   namespace: kubernetes-mastery
-  # Labels associated with the Service resource itself.
   labels:
     app: workspace-validation
     component: validation
     project: kubernetes-mastery
     environment: development
+
 spec:
-  # Expose the workload internally through a ClusterIP.
   type: ClusterIP
-  # Select Pods containing both of these labels.
+
+  # Select Pods containing both labels.
   selector:
     app: workspace-validation
     component: validation
+
   ports:
     - name: http
       protocol: TCP
-      # Port exposed by the Service.
-      port: 80
-      # Resolve the named container port "http" to port 80.
+      # Updated Service port.
+      port: 8080
+      # Preserve the named container port.
+      # The target container continues to listen on port 80.
       targetPort: http

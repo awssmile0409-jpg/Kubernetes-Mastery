@@ -1,39 +1,50 @@
 # Kubernetes validation workload.
 #
 # This standalone Pod demonstrates declarative resource
-# management, metadata and Service-to-Pod relationships.
+# management, metadata updates and resource lifecycle operations.
 apiVersion: v1
 kind: Pod
+
 metadata:
   name: workspace-validation
   namespace: kubernetes-mastery
+
   # Labels identify and group Kubernetes resources.
   labels:
     app: workspace-validation
     component: validation
     project: kubernetes-mastery
     environment: development
+    # Identifies the current configuration revision.
+    revision: "2"
+
   # Annotations provide supplementary resource information.
   annotations:
     description: "Validation workload for Kubernetes resource management"
     managed-by: "kubectl"
+    configuration-revision: "2"
+
 spec:
   restartPolicy: Always
+
   # Development-specific scheduling toleration for the
   # existing single-node kubeadm cluster.
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
       effect: NoSchedule
+
   containers:
     - name: nginx
       # Preserve the image version established in Step 2.
       image: nginx:1.28.0-alpine
       imagePullPolicy: IfNotPresent
+
       ports:
         - name: http
           containerPort: 80
           protocol: TCP
+
       resources:
         requests:
           cpu: "50m"
