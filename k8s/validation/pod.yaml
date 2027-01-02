@@ -1,45 +1,39 @@
 # Kubernetes validation workload.
 #
-# This standalone Pod is used to demonstrate declarative
-# resource management, scheduling and application execution.
-#
-# It is independent of the frontend, backend and PostgreSQL
-# application workloads.
+# This standalone Pod demonstrates declarative resource
+# management, metadata and Service-to-Pod relationships.
 apiVersion: v1
 kind: Pod
 metadata:
-  # Unique Pod name within the application namespace.
   name: workspace-validation
-  # Namespace established during Phase 1.
   namespace: kubernetes-mastery
-  # Labels used to identify and group the validation workload.
+  # Labels identify and group Kubernetes resources.
   labels:
     app: workspace-validation
     component: validation
     project: kubernetes-mastery
+    environment: development
+  # Annotations provide supplementary resource information.
+  annotations:
+    description: "Validation workload for Kubernetes resource management"
+    managed-by: "kubectl"
 spec:
-  # Restart the container when it terminates.
   restartPolicy: Always
-  # Allow scheduling on the existing single-node kubeadm
-  # development cluster when the control-plane taint exists.
-  #
-  # This toleration is specific to the development environment.
+  # Development-specific scheduling toleration for the
+  # existing single-node kubeadm cluster.
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
       effect: NoSchedule
   containers:
     - name: nginx
-      # Explicit image version for improved reproducibility.
+      # Preserve the image version established in Step 2.
       image: nginx:1.28.0-alpine
-      # Reuse the locally available image when present.
       imagePullPolicy: IfNotPresent
-      # HTTP port exposed by the NGINX application.
       ports:
         - name: http
           containerPort: 80
           protocol: TCP
-      # Resource requests and limits for the validation container.
       resources:
         requests:
           cpu: "50m"

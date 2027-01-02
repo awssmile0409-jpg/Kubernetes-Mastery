@@ -1,0 +1,29 @@
+# Internal Service for the Kubernetes validation workload.
+#
+# The Service provides a stable network identity and
+# identifies backend Pods using label selectors.
+apiVersion: v1
+kind: Service
+metadata:
+  name: workspace-validation
+  namespace: kubernetes-mastery
+  # Labels associated with the Service resource itself.
+  labels:
+    app: workspace-validation
+    component: validation
+    project: kubernetes-mastery
+    environment: development
+spec:
+  # Expose the workload internally through a ClusterIP.
+  type: ClusterIP
+  # Select Pods containing both of these labels.
+  selector:
+    app: workspace-validation
+    component: validation
+  ports:
+    - name: http
+      protocol: TCP
+      # Port exposed by the Service.
+      port: 80
+      # Resolve the named container port "http" to port 80.
+      targetPort: http
